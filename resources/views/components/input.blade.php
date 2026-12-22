@@ -1,0 +1,2 @@
+@props(['disabled' => false])
+<input @disabled($disabled) {{ $attributes->class(['block w-full rounded-lg border-slate-300 text-sm shadow-sm placeholder:text-slate-400 focus:border-primary-500 focus:ring-primary-500 disabled:bg-slate-100 disabled:text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-primary-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100']) }}>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>body{font-family:Poppins,DejaVu Sans,sans-serif;font-size:9px;color:#1e293b}header{text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:16px}h1{font-size:15px;margin:0}p{margin:4px 0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #94a3b8;padding:6px;text-align:left}th{background:#eff6ff}</style></head>
+<body><header><h1>{{ setting('nama_instansi', 'Dinas Komunikasi, Informatika dan Persandian') }}</h1><p>BUKU AGENDA SURAT KELUAR - {{ $data['mode'] === 'bulan' ? str_pad((string) ($data['bulan'] ?? now()->month), 2, '0', STR_PAD_LEFT).'/' : '' }}{{ $data['tahun'] }}</p></header>
+<table><thead><tr><th>No</th><th>Tanggal</th><th>Nomor Surat</th><th>Jenis</th><th>Bidang</th><th>Tujuan</th><th>Perihal</th></tr></thead><tbody>
+@foreach($surat as $index => $item)<tr><td>{{ $index + 1 }}</td><td>{{ $item->tgl_surat?->format('d/m/Y') }}</td><td>{{ $item->nomor_lengkap }}</td><td>{{ $item->jenis->nama }}</td><td>{{ $item->bidang->nama }}</td><td>{{ $item->tujuan }}</td><td>{{ $item->perihal }}</td></tr>@endforeach
+</tbody></table></body></html>

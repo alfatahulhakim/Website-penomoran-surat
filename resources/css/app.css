@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply font-sans antialiased scroll-smooth;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-700;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-primary-500;
+    }
+}
+
+@layer components {
+    /* Font khusus untuk nomor surat / kode klasifikasi agar lurus sejajar */
+    .font-nomor {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Kartu modern dengan border halus dan shadow lembut */
+    .card-modern {
+        @apply bg-white rounded-xl border border-slate-200/70 shadow-sm;
+    }
+
+    /* Topbar efek kaca semi-transparan */
+    .topbar-glass {
+        @apply bg-white/80 backdrop-blur-md border-b border-slate-200/70;
+    }
+}
+
+/* Scrollbar tipis & rapi */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+}
